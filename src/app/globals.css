@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --c-bg: 247 249 252;
+    --c-surface: 255 255 255;
+    --c-line: 226 232 240;
+    --c-line-bright: 203 213 225;
+    --c-ink: 15 23 42;
+    --c-ink-muted: 71 85 105;
+    --c-ink-faint: 100 116 139;
+    --c-signal: 2 132 199;
+    --c-signal-bright: 56 189 248;
+    --c-signal-deep: 12 74 110;
+    color-scheme: light;
+  }
+
+  .dark {
+    --c-bg: 11 17 32;
+    --c-surface: 16 26 46;
+    --c-line: 30 42 68;
+    --c-line-bright: 43 58 92;
+    --c-ink: 230 237 247;
+    --c-ink-muted: 148 163 184;
+    --c-ink-faint: 100 116 139;
+    --c-signal: 56 189 248;
+    --c-signal-bright: 125 211 252;
+    --c-signal-deep: 3 105 161;
+    color-scheme: dark;
+  }
+
+  ::selection {
+    @apply bg-signal/20 text-ink;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Global focus-visible: high-contrast ring for keyboard users */
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-signal));
+    outline-offset: 2px;
+  }
+
+  /* Remove default outline when using focus-visible ring to avoid double ring */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  .timeline-line {
+    @apply absolute left-1/2 -translate-x-1/2 h-full w-px bg-line/60;
+  }
+
+  .expandable-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 300ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .expandable-content {
+      transition: none;
+    }
+  }
+
+  .expandable-content[aria-hidden="false"] {
+    grid-template-rows: 1fr;
+  }
+
+  .expandable-inner {
+    overflow: hidden;
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes zoom-in-95 {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.4s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-in {
+    animation: fade-in 0.2s ease-out forwards;
+  }
+
+  .animate-in.fade-in {
+    animation-name: fade-in;
+  }
+
+  .animate-in.zoom-in-95 {
+    animation-name: zoom-in-95;
+  }
+
+  .duration-200 { animation-duration: 200ms; }
+  .duration-300 { animation-duration: 300ms; }
+  .duration-400 { animation-duration: 400ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-in-up,
+    .animate-in {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
